@@ -1,62 +1,67 @@
+import { Link } from 'react-router-dom';
 import LikeButton from '../LikeButton/LikeButton';
 import RatingBadge from '../RatingBadge/RatingBadge';
 import './MovieDetails.css';
 
-function MovieDetails() {
+function MovieDetails({ movie }) {
+  const { Title, Year, Rated, Runtime, Genre, Plot, Poster, Ratings = [] } = movie;
+  const hasPoster = Poster && Poster !== 'N/A';
+
   return (
     <article className="movie-details">
-      <button type="button" className="movie-details__back">
+      <Link to="/" className="movie-details__back">
         ← Ко всем фильмам
-      </button>
+      </Link>
 
       <div className="movie-details__layout">
         <div className="movie-details__poster-col">
-          <img
-            className="movie-details__poster"
-            src="https://m.media-amazon.com/images/M/MV5BNzY3OWQ5NDktNWQ2OC00ZjdlLThkMmItMDhhNDk3NTFiZGU4XkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg"
-            alt="Joker"
-          />
+          {hasPoster ? (
+            <img
+              className="movie-details__poster"
+              src={Poster}
+              alt={Title}
+            />
+          ) : (
+            <div className="movie-details__poster movie-details__poster--placeholder">
+              Постер отсутствует
+            </div>
+          )}
         </div>
 
         <div className="movie-details__main">
           <div className="movie-details__heading">
             <div>
-              <h1 className="movie-details__title">Joker</h1>
-              <p className="movie-details__meta">2019 · R · 122 min</p>
+              <h1 className="movie-details__title">{Title}</h1>
+              <p className="movie-details__meta">
+                {Year} · {Rated} · {Runtime}
+              </p>
             </div>
             <LikeButton />
           </div>
 
-          <p className="movie-details__genre">Crime, Drama, Thriller</p>
+          <p className="movie-details__genre">{Genre}</p>
 
-          <p className="movie-details__plot">
-            Arthur Fleck, a party clown and a failed stand-up comedian, leads an
-            impoverished life with his ailing mother. However, when society
-            shuns him and brands him as a freak, he decides to embrace the life
-            of chaos in Gotham City.
-          </p>
+          <p className="movie-details__plot">{Plot}</p>
 
           <div className="movie-details__ratings">
-            <RatingBadge />
-            <div className="rating-badge">
-              <span className="rating-badge__value">68%</span>
-              <span className="rating-badge__source">Rotten Tomatoes</span>
-            </div>
-            <div className="rating-badge">
-              <span className="rating-badge__value">59/100</span>
-              <span className="rating-badge__source">Metacritic</span>
-            </div>
+            {Ratings.map((rating) => (
+              <RatingBadge
+                key={rating.Source}
+                source={rating.Source}
+                value={rating.Value}
+              />
+            ))}
           </div>
 
           <dl className="movie-details__facts">
-            <div className="movie-details__fact"><dt>Режиссёр</dt><dd>Todd Phillips</dd></div>
-            <div className="movie-details__fact"><dt>Сценарий</dt><dd>Todd Phillips, Scott Silver, Bob Kane</dd></div>
-            <div className="movie-details__fact"><dt>В ролях</dt><dd>Joaquin Phoenix, Robert De Niro, Zazie Beetz</dd></div>
-            <div className="movie-details__fact"><dt>Дата выхода</dt><dd>04 Oct 2019</dd></div>
-            <div className="movie-details__fact"><dt>Язык</dt><dd>English, German</dd></div>
-            <div className="movie-details__fact"><dt>Страна</dt><dd>United States, Canada, Australia</dd></div>
-            <div className="movie-details__fact"><dt>Награды</dt><dd>Won 2 Oscars. 120 wins &amp; 247 nominations total</dd></div>
-            <div className="movie-details__fact"><dt>Сборы</dt><dd>$335,477,657</dd></div>
+            <div className="movie-details__fact"><dt>Режиссёр</dt><dd>{movie.Director}</dd></div>
+            <div className="movie-details__fact"><dt>Сценарий</dt><dd>{movie.Writer}</dd></div>
+            <div className="movie-details__fact"><dt>В ролях</dt><dd>{movie.Actors}</dd></div>
+            <div className="movie-details__fact"><dt>Дата выхода</dt><dd>{movie.Released}</dd></div>
+            <div className="movie-details__fact"><dt>Язык</dt><dd>{movie.Language}</dd></div>
+            <div className="movie-details__fact"><dt>Страна</dt><dd>{movie.Country}</dd></div>
+            <div className="movie-details__fact"><dt>Награды</dt><dd>{movie.Awards}</dd></div>
+            <div className="movie-details__fact"><dt>Сборы</dt><dd>{movie.BoxOffice}</dd></div>
           </dl>
         </div>
       </div>
